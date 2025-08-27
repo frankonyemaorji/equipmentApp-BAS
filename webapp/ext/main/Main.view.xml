@@ -1,0 +1,56 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:macros="sap.fe.macros"
+    xmlns:macrosTable="sap.fe.macros.table"
+    xmlns:html="http://www.w3.org/1999/xhtml" 
+    controllerName="sap.de.demo.equipmentapp.ext.main.Main"
+    >
+    <Page id="Main" enableScrolling="true" showHeader="false">
+        <content>
+            <VBox id="vBoxId" class="sapUiResponsiveMargin">
+                <macros:FilterBar
+				    metaPath="@com.sap.vocabularies.UI.v1.SelectionFields"
+				    id="filterBar"
+                    liveMode="true"
+                    class="sapUiMediumMarginBottom"/>
+
+                <macros:Table 
+                    metaPath="@com.sap.vocabularies.UI.v1.LineItem"
+                    readOnly="true"
+                    id="table"
+                    selectionMode="Single"
+                    enablePaste="true"
+                    filterBar="filterBar"
+                    disableCopyToClipboard="true"
+                    busy="{ui>/isBusy}" 
+                    creationMode="InlineCreationRows" 
+                >
+                  
+                  <macros:actions>
+                     <macrosTable:Action 
+                         id="createActionID"
+                         key="customCreateAction"
+                         text="Create"
+                         press=".onCreate"
+                         placement="After"
+                         anchor="DataFieldForActionGroup::TableActionGroup"
+                        />
+
+                        <macrosTable:Action 
+                         id="deleteActionID"
+                         key="customDeleteAction"
+                         text="Delete"
+                         press=".onDelete"
+                         placement="After"
+                         anchor="DataFieldForActionGroup::TableActionGroup"
+                         requiresSelection="true"
+                        />
+                  </macros:actions>
+
+                </macros:Table>    
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

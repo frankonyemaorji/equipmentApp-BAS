@@ -1,0 +1,107 @@
+<mvc:View
+     xmlns:core="sap.ui.core"
+     xmlns:mvc="sap.ui.core.mvc"
+     xmlns="sap.m"
+     xmlns:f="sap.ui.layout.form"
+     xmlns:macros="sap.fe.macros"
+     xmlns:html="http://www.w3.org/1999/xhtml"
+     modelContextChange="onModelContextChange"
+     controllerName="sap.de.demo.equipmentapp.ext.view.TaskDetailsPage">
+    <Page id="TaskDetailsPage" title="{i18n>TaskDetailsPageTitle}" backgroundDesign="Standard" showNavButton="true">
+        <content>
+            <VBox id="userDisplay" class="sapUiResponsiveMargin">
+
+                <!-- Main Content Section -->
+                <Panel id="mainContent" headerText="Task General Information" class="sapUiResponsiveMargin">
+                    <content>
+                        <f:Form id="taskForm">
+                            <f:layout>
+                                <f:ColumnLayout
+                                    columnsM="2"
+                                    columnsL="2"
+                                    columnsXL="2"
+                                    labelCellsLarge="4"
+                                    id="taskColumnLayout"/>
+                            </f:layout>
+                            <f:formContainers>
+                                
+                                <!-- Basic Information Section -->
+                                <f:FormContainer id="basicInfoContainer" title="Basic Information">
+                                    <f:formElements>
+                                        <macros:FormElement
+                                            metaPath="TaskID"
+                                            id="formElementTaskID"
+                                            label="Task ID" />
+                                       
+                                        <macros:FormElement
+                                            metaPath="Description"
+                                            id="formElementDescription"
+                                            label="Task Description" />
+                                       
+                                        <!-- Status with proper ObjectStatus formatting -->
+                                        <f:FormElement id="statusFormElement" label="Task Status">
+                                            <f:fields>
+                                                <ObjectStatus 
+                                                    text="{path: 'Status', formatter: '.formatStatusText'}" 
+                                                    state="{parts: ['StatusCriticality'], formatter: '.formatCriticality'}"
+                                                    icon="{parts: ['StatusCriticality'], formatter: '.formatStatusIcon'}"
+                                                    inverted="true"
+                                                    class="sapUiMediumMarginEnd"
+                                                    id="taskStatusObjectStatus"/>
+                                            </f:fields>
+                                        </f:FormElement>
+                                        
+                                        <macros:FormElement
+                                            metaPath="DueDate"
+                                            id="formElementDueDate"
+                                            label="Due Date" />
+                                    </f:formElements>
+                                </f:FormContainer>
+
+                                <!-- Administrative Information Section -->
+                                <f:FormContainer id="adminInfoContainer" title="Administrative Information">
+                                    <f:formElements>
+                                        <macros:FormElement
+                                            metaPath="CreatedBy"
+                                            id="formElementTaskCreatedBy"
+                                            label="Created By" />
+                                       
+                                        <macros:FormElement
+                                            metaPath="CreatedAt"
+                                            id="formElementTaskCreatedAt"
+                                            label="Created At" />
+                                       
+                                        <macros:FormElement
+                                            metaPath="LastChangedBy"
+                                            id="formElementTaskLastChangedBy"
+                                            label="Last Changed By" />
+                                       
+                                        <macros:FormElement
+                                            metaPath="LastChangedAt"
+                                            id="formElementTaskLastChangedAt"
+                                            label="Last Changed At" />
+                                    </f:formElements>
+                                </f:FormContainer>
+                            </f:formContainers>
+                        </f:Form>
+                    </content>
+                </Panel>
+               
+                <VBox id="spacer" height="1rem" />
+               
+                <!-- Action Buttons -->
+                <HBox id="buttonBar" alignItems="Center" justifyContent="End" class="sapUiResponsiveMargin">
+                    <!-- Apply Button - Only visible in edit mode (draft) -->
+                    <Button
+                      id="applyButton"
+                      text="Apply"
+                      type="Emphasized"
+                      press="onApply"
+                      visible="{ui>/showApplyButton}"
+                      enabled="{= !${ui>/isBusy}}"
+                    />
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,29 @@
+{
+  "generationParameters": {
+    "generationDate": "Thu Aug 21 2025 11:31:52 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP Environment on SAP Business Technology Platform)",
+    "metadataFilename": "",
+    "serviceUrl": "https://f3cc5dd0-460a-4857-8feb-b1d471dd9dbc.abap.us10.hana.ondemand.com/sap/opu/odata4/sap/zui_equip_def_fr_v4/srvd/sap/zui_equip_def_fr/0001/",
+    "appName": "equipment-app",
+    "appTitle": "Equipment App",
+    "appDescription": "Equipment usage app",
+    "appNamespace": "sap.de.demo",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.136.4",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": true,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.18.5",
+    "template": "Custom Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "Equipment"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

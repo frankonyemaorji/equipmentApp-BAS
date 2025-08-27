@@ -1,0 +1,193 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "sap.de.demo.equipmentapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:fpm",
+      "version": "1.18.5",
+      "toolsId": "2e98bade-3d65-40ac-bd44-e89636d2c5fa"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_equip_def_fr_v4/srvd/sap/zui_equip_def_fr/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.136.4",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.core": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "sap.de.demo.equipmentapp.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {
+        "flexibleColumnLayout": {
+          "defaultTwoColumnLayoutType": "TwoColumnsMidExpanded",
+          "defaultThreeColumnLayoutType": "ThreeColumnsMidExpanded"
+        },
+        "routerClass": "sap.f.routing.Router"
+      },
+      "routes": [
+        {
+          "name": "EquipmentMain",
+          "pattern": ":?query:",
+          "target": [
+            "EquipmentMain"
+          ]
+        },
+        {
+          "name": "EquipmentEquipmentDetailsPagePage",
+          "pattern": "Equipment({EquipmentKey}):?query:",
+          "target": [
+            "EquipmentMain",
+            "EquipmentEquipmentDetailsPagePage"
+          ]
+        },
+        {
+          "name": "MaintenanceTaskDetailsPagePage",
+          "pattern": "Equipment({EquipmentKey})/_MaintenanceTasks({_MaintenanceTasksKey}):?query:",
+          "target": [
+            "EquipmentMain",
+            "EquipmentEquipmentDetailsPagePage",
+            "MaintenanceTaskDetailsPagePage"
+          ]
+        }
+      ],
+      "targets": {
+        "EquipmentMain": {
+          "type": "Component",
+          "id": "EquipmentMain",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "navigation": {
+                "Equipment": {
+                  "detail": {
+                    "route": "EquipmentEquipmentDetailsPagePage"
+                  }
+                }
+              },
+              "contextPath": "/Equipment",
+              "viewName": "sap.de.demo.equipmentapp.ext.main.Main"
+            }
+          },
+          "controlAggregation": "beginColumnPages",
+          "contextPattern": ""
+        },
+        "EquipmentEquipmentDetailsPagePage": {
+          "type": "Component",
+          "id": "EquipmentEquipmentDetailsPagePage",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "navigation": {
+                "_MaintenanceTasks": {
+                  "detail": {
+                    "route": "MaintenanceTaskDetailsPagePage"
+                  }
+                }
+              },
+              "contextPath": "/Equipment",
+              "viewName": "sap.de.demo.equipmentapp.ext.view.EquipmentDetailsPage"
+            }
+          },
+          "controlAggregation": "midColumnPages",
+          "contextPattern": "/Equipment({EquipmentKey})"
+        },
+        "MaintenanceTaskDetailsPagePage": {
+          "type": "Component",
+          "id": "MaintenanceTaskDetailsPagePage",
+          "name": "sap.fe.core.fpm",
+          "controlAggregation": "endColumnPages",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/Equipment/_MaintenanceTasks",
+              "viewName": "sap.de.demo.equipmentapp.ext.view.TaskDetailsPage"
+            }
+          },
+          "contextPattern": "/Equipment({EquipmentKey})/_MaintenanceTasks({_MaintenanceTasksKey})"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "sap.fe.templates.RootContainer.view.Fcl",
+      "type": "XML",
+      "async": true,
+      "id": "appRootView"
+    }
+  },
+  "sap.fiori": {}
+}
